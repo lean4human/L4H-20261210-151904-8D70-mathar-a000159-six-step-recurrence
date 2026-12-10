@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "U_0(t)=1",
+      "id": "zero-row",
+      "lean_fragment": "if n = 0 then 1 else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_n(t)=\\sum_{k=0}^{n}\\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k\n\\quad(n\\ge 1).",
+      "id": "positive-row",
+      "lean_fragment": "∑ k ∈ Finset.range (n + 1),\n      C (((2 * n : ℕ) : ℚ) / ((2 * n - k : ℕ) : ℚ) *\n        (Nat.choose (2 * n - k) k : ℚ) * (Nat.factorial (n - k) : ℚ)) *\n        (X - 1) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge3$, let $a(n)=[t^3]U_n(t)$, the coefficient of $t^3$. This is the diagonal $\\mathrm{A058087}(n,n-3)$ listed in OEIS A000159.",
+      "id": "diagonal",
+      "lean_fragment": "noncomputable def MatharA000159Target.a (n : ℕ) : ℚ := (MatharA000159Target.U n).coeff 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound $n\\ge9$ places all seven indices $n,n-1,\\ldots,n-6$ in that range.",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ, 9 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\n&2(-252307n+1041077)a(n)\\\\\n&\\quad +(504614n^2-3362985n+5118150)a(n-1)\\\\\n&\\quad +(1280831n^2-7397886n+6461565)a(n-2)\\\\\n&\\quad +(746598n^2-2913543n-1336090)a(n-3)\\\\\n&\\quad +(-405481n^2+6175011n-15469320)a(n-4)\\\\\n&\\quad +(-375862n^2+4098537n-8846430)a(n-5)\\\\\n&\\quad +2(-187931n+560630)a(n-6)=0.\n\\end{aligned}",
+      "id": "seven-term-equation",
+      "lean_fragment": "2 * (-252307 * (n : ℚ) + 1041077) * MatharA000159Target.a n +\n    (504614 * (n : ℚ) ^ 2 - 3362985 * (n : ℚ) + 5118150) * MatharA000159Target.a (n - 1) +\n    (1280831 * (n : ℚ) ^ 2 - 7397886 * (n : ℚ) + 6461565) * MatharA000159Target.a (n - 2) +\n    (746598 * (n : ℚ) ^ 2 - 2913543 * (n : ℚ) - 1336090) * MatharA000159Target.a (n - 3) +\n    (-405481 * (n : ℚ) ^ 2 + 6175011 * (n : ℚ) - 15469320) * MatharA000159Target.a (n - 4) +\n    (-375862 * (n : ℚ) ^ 2 + 4098537 * (n : ℚ) - 8846430) * MatharA000159Target.a (n - 5) +\n    2 * (-187931 * (n : ℚ) + 560630) * MatharA000159Target.a (n - 6) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a7adf157377ce2c40140a37541ab48a6be14741",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the rational hit polynomials and their degree-three coefficients, then expresses Mathar’s full seven-term equality at every natural index starting at nine.",
+      "credit": "R. J. Mathar proposed the recurrence in OEIS A000159 on 2 November 2015. OEIS A058087 supplies the hit-polynomial definition. Trureturing’s fixed declaration proves the full target.",
+      "motivation": "This recurrence gives a way to compute the three-hit ménage numbers directly from the preceding six values. Its leading coefficient is nonzero on the stated range.",
+      "statement": "Define the ménage hit polynomials $U_n(t)\\in\\mathbb Q[t]$ by\n\n$$\nU_0(t)=1,\\qquad\nU_n(t)=\\sum_{k=0}^{n}\\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k\n\\quad(n\\ge 1).\n$$\n\nFor $n\\ge3$, let $a(n)=[t^3]U_n(t)$, the coefficient of $t^3$. This is the diagonal $\\mathrm{A058087}(n,n-3)$ listed in OEIS A000159.\n\nDoes Mathar’s recurrence hold for every natural number $n\\ge9$?\n\n$$\n\\begin{aligned}\n&2(-252307n+1041077)a(n)\\\\\n&\\quad +(504614n^2-3362985n+5118150)a(n-1)\\\\\n&\\quad +(1280831n^2-7397886n+6461565)a(n-2)\\\\\n&\\quad +(746598n^2-2913543n-1336090)a(n-3)\\\\\n&\\quad +(-405481n^2+6175011n-15469320)a(n-4)\\\\\n&\\quad +(-375862n^2+4098537n-8846430)a(n-5)\\\\\n&\\quad +2(-187931n+560630)a(n-6)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s six-step recurrence conjecture for the three-hit ménage numbers"
+    },
+    "zh": {
+      "contribution": "Lean 目标先定义有理系数命中多项式及其三次项系数，再陈述 Mathar 的七项和等式，范围是从九起的每个自然数。",
+      "credit": "R. J. Mathar 于 2015 年 11 月 2 日在 OEIS A000159 提出递推猜想。命中多项式见 OEIS A058087。Trureturing 的固定定理证明了完整目标。",
+      "motivation": "该递推在有效范围内的首项系数非零，因此可以用前六项逐步求出 ménage 三次命中数。",
+      "statement": "定义 ménage 命中多项式 $U_n(t)\\in\\mathbb Q[t]$。\n\n$$\nU_0(t)=1,\\qquad\nU_n(t)=\\sum_{k=0}^{n}\\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k\n\\quad(n\\ge 1).\n$$\n\n对 $n\\ge3$，令 $a(n)=[t^3]U_n(t)$，即 $U_n(t)$ 中 $t^3$ 的系数。这就是 OEIS A000159 所列的对角线 $\\mathrm{A058087}(n,n-3)$。\n\nMathar 的递推式是否对每个自然数 $n\\ge9$ 都成立？\n\n$$\n\\begin{aligned}\n&2(-252307n+1041077)a(n)\\\\\n&\\quad +(504614n^2-3362985n+5118150)a(n-1)\\\\\n&\\quad +(1280831n^2-7397886n+6461565)a(n-2)\\\\\n&\\quad +(746598n^2-2913543n-1336090)a(n-3)\\\\\n&\\quad +(-405481n^2+6175011n-15469320)a(n-4)\\\\\n&\\quad +(-375862n^2+4098537n-8846430)a(n-5)\\\\\n&\\quad +2(-187931n+560630)a(n-6)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar 关于 ménage 三次命中数的六步递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151904-8D70-mathar-a000159-six-step-recurrence",
+  "review_scope": {
+    "boundary_cases": "The zero row has its own constant definition. The sum includes both endpoints. At n = 9 the last argument is 3, which is the first OEIS index.",
+    "correspondence": {
+      "conclusion": "For each natural n ≥ 9, the seven rational products in the frozen display, with their original signs and shifts, sum to zero.",
+      "correspondence": "The frozen manuscript formulas match the finite-sum definition of U, the coeff 3 definition of a, and the entire quantifier, guard, and equality in wishpool_target_prop.",
+      "definitions": "The A058087 finite rook sum over rational polynomials uses a separate zero row and the degree-three coefficient for the A000159 diagonal.",
+      "hypotheses": "Requiring n ≥ 9 gives n − j ≥ 3 for every j from 0 through 6. The positive-row summation only runs over 0 ≤ k ≤ n, where 2n − k > 0.",
+      "reviewer": "site-review-lgMzq1Eg8Mr2nopjo6jv7wDBiwBjvOFq4L9pHw4RZYI",
+      "scope": "This source review covers Mathar’s first FORMULA entry. The two later van Hoeij entries ask about a conditional rounding formula and a distinct prime-shift divisibility property.",
+      "source_statement": "The original statement is the first FORMULA entry of archived OEIS A000159, HTML line 249, with the diagonal in NAME and starting index 3 in OFFSET."
+    },
+    "dependencies": "The frozen proposition uses Mathlib and its local definitions. Its source meaning uses A000159 and A058087. The separately cited Trureturing theorem is the proof candidate.",
+    "domains": "Indices and shifts are natural numbers. The hit polynomial is over the rationals, and the coefficient and recurrence equality are rational.",
+    "nonvacuity": "The summation range contains k = 0 and k = n in every positive row. The recurrence starts with n = 9 and the bound permits every later index.",
+    "preparer": "site-publication-5a7adf157377ce2c40140a37541ab48a6be14741",
+    "reviewer": "site-review-lgMzq1Eg8Mr2nopjo6jv7wDBiwBjvOFq4L9pHw4RZYI",
+    "source_sha256": "1e3ce565f1361be9e825aa891281e7eb14b3226f57950aafa692c9e337249372",
+    "target_digest": "180011c59df7eec337f3aeabb3065c848a9fafa54736d8e65d7a11a24930580c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A000159, FORMULA, first entry, beginning “Conjecture: 2*(-252307*n + 1041077)*a(n)”.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar proposed the recurrence for the OEIS A000159 diagonal of A058087. Trureturing’s fixed Lean theorem proves the recurrence for all indices where all seven terms are defined.\n\nR. J. Mathar 对 A058087 的对角线数列 A000159 提出此递推猜想。Trureturing 固定版本的 Lean 定理在七项均有定义的所有下标上证明了递推式。",
+    "revision": "5a7adf157377ce2c40140a37541ab48a6be14741",
+    "sha256": "1e3ce565f1361be9e825aa891281e7eb14b3226f57950aafa692c9e337249372"
+  },
+  "source_digest": "1e3ce565f1361be9e825aa891281e7eb14b3226f57950aafa692c9e337249372",
+  "sources": {
+    "README.md": {
+      "sha256": "1e3ce565f1361be9e825aa891281e7eb14b3226f57950aafa692c9e337249372"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- A058087's displayed rook sum, with the source's U_0 = 1 convention. -/\nnoncomputable def MatharA000159Target.U (n : ℕ) : Polynomial ℚ :=\n  if n = 0 then 1 else\n    ∑ k ∈ Finset.range (n + 1),\n      C (((2 * n : ℕ) : ℚ) / ((2 * n - k : ℕ) : ℚ) *\n        (Nat.choose (2 * n - k) k : ℚ) * (Nat.factorial (n - k) : ℚ)) *\n        (X - 1) ^ k\n\n/-- Descending row order gives A058087(n,n-3) = [t^3] U_n(t) for n ≥ 3. -/\nnoncomputable def MatharA000159Target.a (n : ℕ) : ℚ := (MatharA000159Target.U n).coeff 3\n\n/-- Mathar's first A000159 FORMULA conjecture on the sequence's full domain. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 9 ≤ n →\n    2 * (-252307 * (n : ℚ) + 1041077) * MatharA000159Target.a n +\n    (504614 * (n : ℚ) ^ 2 - 3362985 * (n : ℚ) + 5118150) * MatharA000159Target.a (n - 1) +\n    (1280831 * (n : ℚ) ^ 2 - 7397886 * (n : ℚ) + 6461565) * MatharA000159Target.a (n - 2) +\n    (746598 * (n : ℚ) ^ 2 - 2913543 * (n : ℚ) - 1336090) * MatharA000159Target.a (n - 3) +\n    (-405481 * (n : ℚ) ^ 2 + 6175011 * (n : ℚ) - 15469320) * MatharA000159Target.a (n - 4) +\n    (-375862 * (n : ℚ) ^ 2 + 4098537 * (n : ℚ) - 8846430) * MatharA000159Target.a (n - 5) +\n    2 * (-187931 * (n : ℚ) + 560630) * MatharA000159Target.a (n - 6) = 0\n",
+    "state": "preparing",
+    "target_digest": "180011c59df7eec337f3aeabb3065c848a9fafa54736d8e65d7a11a24930580c"
+  },
+  "target_id": "proposition"
+}

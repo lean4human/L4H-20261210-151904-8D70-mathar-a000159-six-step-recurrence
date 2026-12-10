@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The separate branch supplies row zero without evaluating the quotient with denominator zero at n = k = 0.",
+      "clause": "zero-row",
+      "conclusion": "The zero branch makes U at zero the constant polynomial one, exactly as in the frozen source.",
+      "definitions": "The polynomial numeral 1 in Polynomial ℚ is the constant polynomial with value one.",
+      "dependencies": "This branch uses the unit of Polynomial ℚ and does not depend on the recurrence or on any external proof.",
+      "hypotheses": "The condition n = 0 selects the stated convention before the positive-row formula is used.",
+      "nonvacuity": "Zero is a natural index and this branch assigns it a concrete polynomial.",
+      "quantifiers": "The equality specifies the row with the single index zero and is a polynomial identity in the indeterminate t.",
+      "scope_and_credit": "The zero row is the A058087 convention identified in the archive through its Maple program. Mathar’s conjecture concerns the later diagonal values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the scalar factor 2n/(2n) is defined. At k = n the factorial is 0! and the denominator is n.",
+      "clause": "positive-row",
+      "conclusion": "The summand has numerator 2n, denominator 2n − k, binomial arguments (2n − k,k), factorial (n − k)!, and factor (X − 1)^k.",
+      "definitions": "Finset.range (n + 1) gives both endpoints. C embeds the rational scalar, Nat.choose and Nat.factorial are the binomial coefficient and factorial, and X is the indeterminate t.",
+      "dependencies": "The definition uses the Mathlib finite sum, rational arithmetic, binomial coefficient, factorial and rational polynomial operations.",
+      "hypotheses": "For k ≤ n and n ≥ 1, both n − k and 2n − k are ordinary nonnegative differences and 2n − k ≥ n > 0.",
+      "nonvacuity": "At n = 1 the range includes k = 0 and k = 1, and each summand is defined in the rational polynomial ring.",
+      "quantifiers": "The positive-row formula is defined for every natural n ≥ 1 and sums over every integer k from 0 to n inclusive.",
+      "scope_and_credit": "This is the hit-polynomial definition credited to OEIS A058087. It supplies the sequence used in Mathar’s OEIS A000159 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first OEIS index n = 3 the position is 0 and selects the coefficient of t³. Definitions below that index do not extend the OEIS range.",
+      "clause": "diagonal",
+      "conclusion": "The Lean quantity a n is the rational coefficient [t³]U_n(t) used for the A000159 diagonal.",
+      "definitions": "With degree descending from n, the entry at row position n − 3 has degree n − (n − 3) = 3. The function coeff 3 takes exactly this coefficient.",
+      "dependencies": "The correspondence uses the A000159 NAME and OFFSET and the A058087 descending order. In Lean, a depends on U and Polynomial.coeff.",
+      "hypotheses": "The offset 3 makes the row position n − 3 valid. The finite sum has powers at most n, which supplies the degree indexing for the row.",
+      "nonvacuity": "The identification starts at the valid row n = 3. Coefficient extraction of degree three is defined on each rational polynomial.",
+      "quantifiers": "The OEIS identification is for each natural index n ≥ 3. Lean defines a on every natural index and only uses the OEIS identification at n ≥ 3.",
+      "scope_and_credit": "The identification specifies the sequence whose recurrence Mathar proposed. No separate conjecture about other diagonals enters the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 9 the arguments are 9, 8, 7, 6, 5, 4, 3. Index 8 would instead require a(2), outside the offset.",
+      "clause": "index-domain",
+      "conclusion": "This bound is precisely the full range where every term is in the A000159 domain and Lean natural subtraction agrees with ordinary subtraction.",
+      "definitions": "The arguments are n minus the shifts 0 through 6. The smallest argument is n − 6.",
+      "dependencies": "The domain depends on the A000159 offset and the six backward shifts written in the first FORMULA entry.",
+      "hypotheses": "In the archived conjecture the offset 3 and the shift by 6 force n − 6 ≥ 3. There are no other index restrictions or sequence parameters.",
+      "nonvacuity": "The bound is attained at n = 9 and is satisfied by every later natural index, so the implication is nonvacuous.",
+      "quantifiers": "Lean quantifies universally over natural n and requires the inclusive inequality 9 ≤ n before asserting the recurrence.",
+      "scope_and_credit": "The guard makes the intended domain of Mathar’s source formula explicit. The archival computations with the zero extension at 6, 7 and 8 are outside this scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes n = 9 and every larger index. Natural subtraction does not truncate in any of the seven arguments.",
+      "clause": "seven-term-equation",
+      "conclusion": "The seven signed coefficient polynomials match the first FORMULA entry term for term, including both outer factors of two, and their sum is equal to zero.",
+      "definitions": "The coefficients use the rational cast of n and the seven terms multiply a(n), a(n−1), through a(n−6), in that order.",
+      "dependencies": "The proposition depends only on the defined hit coefficient and rational arithmetic in Mathlib. The later fixed Trureturing declaration supplies a proof of the proposition.",
+      "hypotheses": "The sole guard is n ≥ 9. It keeps every shifted index in range, and the recurrence uses equality in ℚ.",
+      "nonvacuity": "At n = 9 the seven coefficients and diagonal values are already defined. The assertion tests a genuine sequence relation over an infinite domain.",
+      "quantifiers": "The equality is asserted for every single natural n ≥ 9 with fixed sequence a. There is no existential quantifier or free sequence.",
+      "scope_and_credit": "R. J. Mathar proposed this equality in the first OEIS A000159 FORMULA entry on 2 November 2015. Trureturing’s result proves it. Van Hoeij’s Bessel and divisibility statements are separate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "487708aeb8c59e3926fc76db75140ed85d2edce4c8029901b371e192abb295b6",
+  "repository": "lean4human/L4H-20261210-151904-8D70-mathar-a000159-six-step-recurrence",
+  "reviewer_operation": "site-review-lgMzq1Eg8Mr2nopjo6jv7wDBiwBjvOFq4L9pHw4RZYI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS A000159 NAME and OFFSET identify the descending A058087 diagonal and its starting index. The archived definition supplies the zero row, positive-row rook sum and degree-three coefficient. The frozen target uses that coefficient and has exactly the seven signed products and equality to zero from the first FORMULA entry. The inclusive lower bound is derived from the source offset and the largest lag. The second and third FORMULA entries by Mark van Hoeij have different conclusions and are outside this source clause. The fixed Trureturing theorem proves the first entry on its whole domain.",
+  "source_digest": "1e3ce565f1361be9e825aa891281e7eb14b3226f57950aafa692c9e337249372",
+  "target_id": "proposition"
+}
