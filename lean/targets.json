@@ -24,6 +24,30 @@
           "value": "递推式的系数是下标的多项式，由前六项即可确定整个数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero row has its own constant definition. The sum includes both endpoints. At n = 9 the last argument is 3, which is the first OEIS index.",
+        "correspondence": {
+          "conclusion": "For each natural n ≥ 9, the seven rational products in the frozen display, with their original signs and shifts, sum to zero.",
+          "correspondence": "The frozen manuscript formulas match the finite-sum definition of U, the coeff 3 definition of a, and the entire quantifier, guard, and equality in wishpool_target_prop.",
+          "definitions": "The A058087 finite rook sum over rational polynomials uses a separate zero row and the degree-three coefficient for the A000159 diagonal.",
+          "hypotheses": "Requiring n ≥ 9 gives n − j ≥ 3 for every j from 0 through 6. The positive-row summation only runs over 0 ≤ k ≤ n, where 2n − k > 0.",
+          "reviewer": "site-review-lgMzq1Eg8Mr2nopjo6jv7wDBiwBjvOFq4L9pHw4RZYI",
+          "scope": "This source review covers Mathar’s first FORMULA entry. The two later van Hoeij entries ask about a conditional rounding formula and a distinct prime-shift divisibility property.",
+          "source_statement": "The original statement is the first FORMULA entry of archived OEIS A000159, HTML line 249, with the diagonal in NAME and starting index 3 in OFFSET."
+        },
+        "dependencies": "The frozen proposition uses Mathlib and its local definitions. Its source meaning uses A000159 and A058087. The separately cited Trureturing theorem is the proof candidate.",
+        "domains": "Indices and shifts are natural numbers. The hit polynomial is over the rationals, and the coefficient and recurrence equality are rational.",
+        "evidence": {
+          "audit_sha256": "716cdf30679b9ffd6a6a336305976b3ca3f33cdd1dac80a231601e054ab8b095",
+          "owner_pull_request": 1,
+          "proposal_sha256": "487708aeb8c59e3926fc76db75140ed85d2edce4c8029901b371e192abb295b6"
+        },
+        "nonvacuity": "The summation range contains k = 0 and k = n in every positive row. The recurrence starts with n = 9 and the bound permits every later index.",
+        "preparer": "site-publication-5a7adf157377ce2c40140a37541ab48a6be14741",
+        "reviewer": "site-review-lgMzq1Eg8Mr2nopjo6jv7wDBiwBjvOFq4L9pHw4RZYI",
+        "source_sha256": "1e3ce565f1361be9e825aa891281e7eb14b3226f57950aafa692c9e337249372",
+        "target_digest": "180011c59df7eec337f3aeabb3065c848a9fafa54736d8e65d7a11a24930580c"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "5a7adf157377ce2c40140a37541ab48a6be14741",
         "sha256": "1e3ce565f1361be9e825aa891281e7eb14b3226f57950aafa692c9e337249372"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "180011c59df7eec337f3aeabb3065c848a9fafa54736d8e65d7a11a24930580c"
     }
   }
